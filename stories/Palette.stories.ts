@@ -1,11 +1,5 @@
 import type { StoryObj, Meta } from '@storybook/html-vite';
-import {
-  chrome,
-  sectionHeader,
-  internalContractNotice,
-  primitiveRamps,
-  humanizeFamily,
-} from './colors-shared';
+import { chrome, sectionHeader, primitiveRamps, humanizeFamily } from './colors-shared';
 
 const meta: Meta = {
   title: 'Tokens/Palette',
@@ -48,10 +42,9 @@ export const Ramps: Story = {
     return `${chrome}<div class="sb-page">
       <div class="sb-section">
         ${sectionHeader('Primitive Ramps', ramps.length, 'Internal reference')}
-        ${internalContractNotice()}
         <p class="sb-section-intro">
           The named hue families under <code>color.option.*</code> that every semantic and
-          component token resolves from. Not a token API — see the notice above.
+          component token resolves from. Not a token API.
         </p>
         ${sections}
       </div>

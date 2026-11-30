@@ -154,34 +154,6 @@ export const chrome = `
       max-width: 72ch;
     }
 
-    /* ── Internal-only notice (ADR 0001: not a stable consumer contract) ── */
-    .internal-notice {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: #fdf0d0;
-      border: 1px solid #e8c468;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 28px;
-      font-family: Graphik, 'Graphik fallback', sans-serif;
-    }
-    .internal-notice-badge {
-      flex-shrink: 0;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: #5a3a00;
-      color: #fdf0d0;
-      border-radius: 4px;
-      padding: 3px 7px;
-      margin-top: 1px;
-    }
-    .internal-notice-body { font-size: 12.5px; line-height: 1.6; color: #5a3a00; }
-    .internal-notice-body code { font-family: Pressura, monospace; font-size: 11.5px; }
-    .internal-notice-body a { color: #5a3a00; }
-
     /* ── Primitive ramps (Palette) ── */
     .ramp-group { margin-bottom: 24px; }
     .ramp-group-label {
@@ -715,27 +687,6 @@ export function shipsAs(familySlug: string, pascal: string): string {
       <code>CdrColor${jsName}*</code> ·
       <code>$${prefix}-*</code> —
       see <a href="index.html?path=/story/guides-using-tokens--overview" target="_top">Using tokens</a>
-    </div>`;
-}
-
-/** ADR 0001: palette outputs are value-layer internals, not a stable consumer
- *  contract. This banner is intentionally stronger-toned than anything that
- *  would ship on the public site — this Storybook is a maintainer-facing
- *  tool, not where consumers land (see docs/tickets/token-docs-ia-redesign.md
- *  for the consumer-facing surface, which should use a neutral tone instead). */
-export function internalContractNotice(): string {
-  return `
-    <div class="internal-notice">
-      <span class="internal-notice-badge">Not a contract</span>
-      <div class="internal-notice-body">
-        This is the deduplicated raw palette (the ref layer), not a token API. ADR 0001
-        (<code>docs/adr/0001-modular-output-architecture.md</code>): "Do not encourage direct
-        palette token imports in component/application code" — palette usage is expected
-        through Surface component APIs and context containers, never by referencing a
-        palette value directly. Shown here, read from <code>canonical/tokens.json</code>
-        source (not <code>dist/</code> — primitives are intentionally not exported to
-        consumers), for internal reference only.
-      </div>
     </div>`;
 }
 
